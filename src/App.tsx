@@ -10,11 +10,13 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
+import {Lightbox} from './components/Lightbox';
 import {OrnamentalDivider, SacredMotif} from './components/SacredMotif';
 import {SafeImage} from './components/SafeImage';
 import {
   BEEJ_MANTRA,
   CONTACT,
+  GALLERY_PHOTOS,
   GALLERY_VIDEOS,
   HERO_LIVE_VIDEO,
   IMAGES,
@@ -38,6 +40,8 @@ export default function App() {
   const [heroVideoMuted, setHeroVideoMuted] = useState(true);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
   const [activeCategory, setActiveCategory] = useState<PujaCategory>('all');
+  const [galleryFilter, setGalleryFilter] = useState<'all' | 'photos' | 'videos'>('all');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [mantraCopied, setMantraCopied] = useState(false);
 
   // Auto-rotate hero background one by one: first photo (6s), then video (10s)
@@ -357,7 +361,7 @@ export default function App() {
                 src={IMAGES.pujaKalash}
                 alt="वैदिक पूजन सामग्री, तांबे का कलश, रुद्राक्ष माला और पीले फूल"
                 fallbackTitle={CONTACT.name}
-                className="h-72 sm:h-96 lg:h-full w-full object-cover"
+                className="h-[550px] w-full object-cover"
               />
             </div>
 
@@ -789,45 +793,127 @@ export default function App() {
           </div>
         </section>
 
-        {/* Gallery Section (Puja & Havan Videos) — Clean White */}
+        {/* Gallery Section (Photos + Videos) — Clean White */}
         <section id="gallery" className="bg-white mx-auto max-w-6xl px-5 sm:px-8 pb-20 lg:pb-24">
-          <div className="mb-10">
-            <p className="text-xs font-semibold tracking-wider text-neutral-500">
-              दर्शन एवं वीडियो झलकियाँ
-            </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl text-[#8B160D]">
-              पूजा एवं मंदिर गैलरी
-            </h2>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <p className="text-xs font-semibold tracking-wider text-neutral-500">
+                दर्शन एवं झलकियाँ
+              </p>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl text-[#8B160D]">
+                पूजा एवं मंदिर गैलरी
+              </h2>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="गैलरी फ़िल्टर"
+              className="flex flex-wrap items-center gap-1.5 rounded-lg border border-neutral-200 bg-neutral-100 p-1 self-start md:self-auto"
+            >
+              {(
+                [
+                  {id: 'all', label: 'सभी'},
+                  {id: 'photos', label: 'तस्वीरें'},
+                  {id: 'videos', label: 'वीडियो'},
+                ] as const
+              ).map((tab) => {
+                const isActive = galleryFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    onClick={() => setGalleryFilter(tab.id)}
+                    className={`rounded-md px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      isActive
+                        ? 'bg-[#8B160D] text-white'
+                        : 'text-neutral-700 hover:bg-white hover:text-[#1F1F1F]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {GALLERY_VIDEOS.map((video) => (
-              <article
-                key={video.id}
-                className="overflow-hidden rounded-xl border border-neutral-200 bg-white flex flex-col"
-              >
-                <div className="relative bg-neutral-950 flex items-center justify-center">
-                  <video
-                    src={`${video.src}#t=0.5`}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    aria-label={video.title}
-                    className="w-full max-h-[340px] aspect-[9/16] object-contain bg-neutral-950"
+          {/* 6 Authentic Uploaded Photos (Balanced 2x3 Grid) */}
+          {(galleryFilter === 'all' || galleryFilter === 'photos') && (
+            <div className={galleryFilter === 'all' ? 'mb-12' : ''}>
+              <div className="flex items-center justify-between gap-4 mb-4">
+                <p className="text-xs font-semibold tracking-wider text-neutral-500">
+                  दर्शन एवं अनुष्ठान तस्वीरें
+                </p>
+                <p className="text-xs text-neutral-500">
+                  बड़ा देखने के लिए तस्वीर पर क्लिक करें
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {GALLERY_PHOTOS.map((photo, idx) => (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    onClick={() => setLightboxIndex(idx)}
+                    className="group flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-left transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B160D] cursor-pointer"
                   >
-                    आपका ब्राउज़र वीडियो चलाने में समर्थ नहीं है।
-                  </video>
-                </div>
-                <div className="p-5 sm:p-6">
-                  <p className="text-xs font-medium text-neutral-500">{video.subtitle}</p>
-                  <h3 className="mt-1 font-display text-xl text-[#8B160D]">{video.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                    {video.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+                    <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-100">
+                      <SafeImage
+                        src={photo.src}
+                        alt={photo.alt}
+                        fallbackTitle={photo.caption}
+                        className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${photo.objectPosition ?? 'object-center'}`}
+                      />
+                    </div>
+                    <div className="px-4 py-3.5 border-t border-neutral-100">
+                      <p className="font-display text-base text-[#1F1F1F] group-hover:text-[#8B160D] transition-colors">
+                        {photo.caption}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Authentic Uploaded Videos */}
+          {(galleryFilter === 'all' || galleryFilter === 'videos') && (
+            <div>
+              {galleryFilter === 'all' && (
+                <p className="text-xs font-semibold tracking-wider text-neutral-500 mb-4">
+                  पूजा एवं हवन वीडियो
+                </p>
+              )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {GALLERY_VIDEOS.map((video) => (
+                  <article
+                    key={video.id}
+                    className="overflow-hidden rounded-xl border border-neutral-200 bg-white flex flex-col"
+                  >
+                    <div className="relative bg-neutral-950 flex items-center justify-center">
+                      <video
+                        src={`${video.src}#t=0.5`}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        aria-label={video.title}
+                        className="w-full max-h-[340px] aspect-[9/16] object-contain bg-neutral-950"
+                      >
+                        आपका ब्राउज़र वीडियो चलाने में समर्थ नहीं है।
+                      </video>
+                    </div>
+                    <div className="p-4 sm:p-5">
+                      <p className="text-xs font-medium text-neutral-500">{video.subtitle}</p>
+                      <h3 className="mt-1 font-display text-lg text-[#8B160D]">{video.title}</h3>
+                      <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-neutral-600">
+                        {video.description}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Simple Booking Section (Call & WhatsApp only) — Clean White */}
@@ -907,6 +993,14 @@ export default function App() {
           <Phone className="h-5 w-5" />
         </a>
       </div>
+
+      {/* Full-Screen Photo Lightbox */}
+      <Lightbox
+        items={GALLERY_PHOTOS}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChange={(index) => setLightboxIndex(index)}
+      />
     </div>
   );
 }

@@ -175,6 +175,59 @@ export const PUJA_SERVICES: PujaService[] = [
   },
 ];
 
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  objectPosition?: string;
+}
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'pitambara-yellow-shringar',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_4.48.35_PM__1__33a04d3d.jpeg',
+    alt: 'पीले पीताम्बरा वस्त्रों में माँ बगलामुखी गर्भगृह दर्शन',
+    caption: 'पीताम्बरा पीत वस्त्र महाशृंगार दर्शन',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'panditji-havan-kund-60',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_4.48.36_PM__1__5aecdfb9.jpeg',
+    alt: 'यज्ञशाला में हवन कुंड के समक्ष बैठे पंडित बालकृष्ण शास्त्री',
+    caption: 'यज्ञशाला में पंडित बालकृष्ण शास्त्री',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'maa-swarna-shringar',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_4.48.42_PM__1__649d34a7.jpeg',
+    alt: 'माँ बगलामुखी स्वर्ण मुकुट एवं गुलाबी चुनरी शृंगार दर्शन',
+    caption: 'माँ बगलामुखी स्वर्ण शृंगार दर्शन',
+    objectPosition: 'object-top',
+  },
+  {
+    id: 'yajman-havan-anushthan',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_4.48.41_PM_6f3c80a2.jpeg',
+    alt: 'यजमान परिवार के साथ हवन अनुष्ठान करते पंडित बालकृष्ण शास्त्री',
+    caption: 'यजमानों के साथ पावन हवन अनुष्ठान',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'navratri-jaware-darshan',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_4.48.36_PM_0f5bb17e.jpeg',
+    alt: 'नवरात्र जवारे एवं मोरपंख सहित माँ बगलामुखी गर्भगृह दर्शन',
+    caption: 'नवरात्र जवारे एवं माँ पीताम्बरा दर्शन',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'navratri-havan-poster',
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-07_at_4.48.44_PM_740bb83e.jpeg',
+    alt: 'शारदीय नवरात्र विशेष बगलामुखी हवन — पंडित बालकृष्ण शास्त्री, उज्जैन',
+    caption: 'शारदीय नवरात्र विशेष बगलामुखी हवन',
+    objectPosition: 'object-top',
+  },
+];
+
 export interface GalleryVideo {
   id: string;
   src: string;
@@ -211,6 +264,13 @@ export const GALLERY_VIDEOS: GalleryVideo[] = [
     title: 'सामूहिक वैदिक यज्ञ एवं मंत्र आहुति',
     subtitle: 'यज्ञ वीडियो · मंदिर प्रांगण',
     description: 'मंदिर यज्ञशाला में विद्वान ब्राह्मणों एवं यजमानों द्वारा पावन अग्नि में मंत्र आहुति।',
+  },
+  {
+    id: 'parivar-havan-ahuti-video',
+    src: '/assets/aistudio/WhatsApp_Video_2026-12-07_at_4.48.40_PM_af217126.mp4',
+    title: 'परिवार सहित विशेष हवन एवं आहुति',
+    subtitle: 'हवन वीडियो · यज्ञशाला दर्शन',
+    description: 'श्रद्धालु परिवार द्वारा वैदिक मंत्रोच्चार एवं श्रद्धा के साथ हवन कुंड में आहुति।',
   },
 ];
 
