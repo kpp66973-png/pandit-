@@ -19,6 +19,7 @@ export const IMAGES = {
   templeSanctum: '/assets/aistudio/WhatsApp-Image-2025-12-15-at-5.24.28-PM-1_cdf107ee.jpeg',
   brassAarti: '/src/assets/images/sacred_brass_aarti_1796634526027.jpg',
   pujaKalash: '/src/assets/images/vedic_puja_kalash_1796634528278.jpg',
+  mangalDosh: '/src/assets/images/regenerated_image_1796647717173.png',
   navagrahaMandala: '/src/assets/images/navagraha_havan_mandala_1796634528385.jpg',
   shatruBadha: '/assets/aistudio/images__4__bf1de4eb.jpg',
   rajneetikVijay: '/assets/aistudio/images__5__0dc2953a.jpg',
@@ -93,8 +94,8 @@ export const PUJA_SERVICES: PujaService[] = [
     kicker: 'दोष शांति पूजा',
     category: 'dosh',
     description: 'मंगल दोष शांति पूजा की विधि एवं बुकिंग के लिए संपर्क करें।',
-    image: IMAGES.pujaKalash,
-    imageAlt: 'पीले वस्त्र पर तांबे का कलश, रुद्राक्ष माला, हल्दी और कुमकुम',
+    image: IMAGES.mangalDosh,
+    imageAlt: 'मंगल दोष शांति पूजा',
   },
   {
     id: 'navagraha-shanti',
